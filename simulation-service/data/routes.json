@@ -1,0 +1,32 @@
+[
+  {
+    "id": "lusaka-kabwata-001",
+    "name": "Town Centre to Kabwata",
+    "shortName": "KBT-1",
+    "stops": [
+      { "id": "kulima", "name": "Kulima Tower", "latitude": -15.4167, "longitude": 28.2869 },
+      { "id": "civic", "name": "Civic Centre", "latitude": -15.4216, "longitude": 28.2928 },
+      { "id": "kabwata", "name": "Kabwata Market", "latitude": -15.4372, "longitude": 28.3018 }
+    ]
+  },
+  {
+    "id": "lusaka-manda-002",
+    "name": "CBD to Manda Hill",
+    "shortName": "MH-2",
+    "stops": [
+      { "id": "city-market", "name": "City Market", "latitude": -15.4141, "longitude": 28.2837 },
+      { "id": "arcades", "name": "Arcades", "latitude": -15.3927, "longitude": 28.3138 },
+      { "id": "manda", "name": "Manda Hill", "latitude": -15.3948, "longitude": 28.3078 }
+    ]
+  },
+  {
+    "id": "lusaka-chilenje-003",
+    "name": "Town Centre to Chilenje",
+    "shortName": "CHL-3",
+    "stops": [
+      { "id": "cbd", "name": "Lusaka CBD", "latitude": -15.4160, "longitude": 28.2820 },
+      { "id": "longacres", "name": "Longacres", "latitude": -15.4230, "longitude": 28.3130 },
+      { "id": "chilenje", "name": "Chilenje Market", "latitude": -15.4540, "longitude": 28.3260 }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+update_interval_seconds: 1
+default_speed_kmh: 28
+delay_range_minutes: [0, 14]
+offline_probability: 0.01
+delayed_probability: 0.12
+routes_file: data/routes.json

@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Tiyende",
+    "slug": "tiyende",
+    "scheme": "tiyende",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0F6B3A"
+      },
+      "permissions": [
+        "NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      "expo-notifications",
+      "expo-asset",
+      "expo-font"
+    ],
+    "extra": {
+      "supabaseUrl": "https://jtutrbppogkteyzskaot.supabase.co",
+      "supabaseAnonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp0dXRyYnBwb2drdGV5enNrYW90Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0NDcxOTMsImV4cCI6MjA5NDAyMzE5M30.D1wR9Rs8CzSw1MuiBxAJKbWr36enVOTqQBeXfvxnb3U",
+      "simulatorUrl": "http://127.0.0.1:8000"
+    }
+  }
+}
