@@ -1,118 +1,106 @@
 # Tiyende
 
-Tiyende is a Lusaka-first transit companion built with React Native, Expo, Supabase, and a FastAPI simulation service for live tracking before real GPS is available.
+Tiyende is a Lusaka-first transit companion—an Expo + React Native mobile app with Supabase-backed auth and a FastAPI-based simulator for live tracking during development and pilot phases.
 
-## What is included
+## Quick summary
 
-- Expo + React Native + TypeScript mobile app
-- Supabase Auth integration with email/password signup, login, reset, session persistence, and sign out
-- Lusaka route search, saved routes, nearby stops, route detail, and simulated live tracking
-- Intercity search, trip results, seat selection, passenger details, reservation summary, and ticket wallet with QR code
-- Notifications inbox plus local notification permission setup
-- Zustand state, React Query fetching, React Hook Form forms, React Navigation, and Expo-friendly maps
-- Supabase schema, RLS policies, indexes, and seed data
-- FastAPI simulator exposing REST and WebSocket tracking updates
+- Mobile: Expo + React Native + TypeScript
+- Backend: Supabase (Auth, Postgres) and seed data for routes/tickets
+- Simulator: FastAPI service that emits REST and WebSocket vehicle tracking updates
+- Purpose: enable development and pilot testing of route search, seat reservations, live tracking, and basic ticketing without production GPS or payment integrations
 
-## Setup
+## Features
 
-1. Install mobile dependencies:
+- Email/password authentication, session persistence, and password reset
+- Route search, saved routes, nearby stops, route details, and simulated live tracking
+- Intercity search and ticket reservation flow (seat selection, passenger details, ticket wallet with QR)
+- Notifications inbox and local notification setup
+- Local fallback data and Supabase-ready schema + RLS for pilot deployment
+
+## Repository layout
+
+Top-level folders you will use:
+
+- `src/` — mobile app source (screens, navigation, services, components)
+- `simulation-service/` — FastAPI-based simulator and dashboard
+- `supabase/` — SQL migrations and seed data for Postgres
+- `sglms-simulator-main/` — additional simulator scripts and tools
+
+## Prerequisites
+
+- Node.js (16+ recommended) and npm
+- Python 3.9+ for the simulator
+- Git (already initialized in this repo)
+- (Optional) Supabase account to host Postgres and Auth
+
+## Quickstart (local development)
+
+1) Install the app dependencies
 
 ```bash
 npm install
 ```
 
-2. Create `.env` from `.env.example`:
+2) Configure environment variables
+
+Copy `.env.example` to `.env` and set your Supabase values and simulator URL:
 
 ```bash
 copy .env.example .env
-```
-
-Set:
-
-```bash
-EXPO_PUBLIC_SUPABASE_URL=https://jtutrbppogkteyzskaot.supabase.co
-EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+# then edit .env to set:
+EXPO_PUBLIC_SUPABASE_URL=
+EXPO_PUBLIC_SUPABASE_ANON_KEY=
 EXPO_PUBLIC_SIMULATOR_URL=http://127.0.0.1:8000
 ```
 
-Use your Supabase anon key in the Expo app. Do not put the service-role key in the app bundle.
+Do not embed a Supabase service role key in the mobile app.
 
-3. Apply Supabase SQL:
-
-Run [supabase/migrations/001_schema.sql](supabase/migrations/001_schema.sql), then [supabase/seed.sql](supabase/seed.sql) in the Supabase SQL editor or with the Supabase CLI.
-
-4. Run the simulation service:
+3) Run the simulator
 
 ```bash
 cd simulation-service
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate      # Windows
 pip install -r requirements.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Open the simulator dashboard at:
+Open the simulator dashboard at `http://127.0.0.1:8000/dashboard`.
 
-```text
-http://127.0.0.1:8000/dashboard
-```
+4) Apply Supabase schema & seed (if using Supabase)
 
-5. Run the app:
+Run the SQL in `supabase/migrations/001_schema.sql` and `supabase/seed.sql` in your Supabase project (or use the Supabase CLI).
+
+5) Run the mobile app
 
 ```bash
 npm start
 ```
 
-On Windows, you can start both the simulator and Expo together:
+On Windows you may have convenience scripts; see `package.json` scripts like `dev:windows` or `check-stack`.
 
-```bash
-npm run dev:windows
-npm run check:stack
-```
+For a physical device, set `EXPO_PUBLIC_SIMULATOR_URL` to your computer's LAN IP (e.g. `http://192.168.1.25:8000`).
 
-For a physical Android device, set `EXPO_PUBLIC_SIMULATOR_URL` to your computer LAN address, for example `http://192.168.1.25:8000`.
+## Development notes
 
-## Simulated vs real
+- The simulator powers `getTracking` during development; swapping that URL to a real tracking endpoint or Supabase edge function is intentionally straightforward (`src/services/transitApi.ts`).
+- Payment flows are scaffolded around a `payments` table and can be connected to mobile-money webhooks.
+- Local fallback data ensures usable behavior offline and during early testing.
 
-Real now:
+## Contributing
 
-- Supabase Auth client integration
-- RLS-ready schema for routes, tickets, saved routes, notifications, payments, and preferences
-- Local persisted onboarding, recent searches, saved routes, selected seats, and reservation wallet
-- FastAPI live-tracking contract with believable vehicle movement
+1. Fork and branch from `main`.
+2. Open a PR with a clear title and description.
+3. Add tests or run the app locally to verify behavior.
 
-Simulated or pilot-mode:
+## License
 
-- Vehicle GPS comes from `simulation-service` instead of hardware
-- Intercity payment is reservation-only; payments table is ready for mobile money provider callbacks
-- Route data is Lusaka seed data and local sample fallback for offline development
-- Notifications inbox uses sample data, while local notification permission is implemented
+This repository currently has no license file. Add a `LICENSE` (MIT/Apache/Proprietary) to clarify reuse.
 
-## Project structure
+----
 
-```text
-src/
-  components/       reusable UI and transit cards
-  constants/        theme and Lusaka seed fallback data
-  hooks/            auth and notification hooks
-  navigation/       React Navigation stacks and tabs
-  screens/          mobile app screens and flows
-  services/         Supabase client and typed transit API
-  store/            Zustand app state
-  types/            domain model types
-  utils/            format helpers
-supabase/
-  migrations/       schema, RLS, indexes
-  seed.sql          Lusaka routes and sample intercity trips
-simulation-service/
-  app/main.py       FastAPI simulator
-  config.yaml       speed, delay, and update interval tuning
-  data/routes.json  simulator route geometry
-```
+If you'd like, I can also:
 
-## Notes for scaling
-
-- Swap `getTracking` in [src/services/transitApi.ts](src/services/transitApi.ts) from simulator URL to a Supabase edge function or real GPS API without changing screen contracts.
-- Add payment provider webhooks to write `payments` and update `tickets.status`.
-- Move local fallback data into Supabase reads as the pilot data stabilizes.
-- Add Expo push token registration to `user_preferences` or a dedicated `push_tokens` table before backend-triggered notifications.
+- add badges (build / license),
+- create a short Getting Started section per platform (Android/iOS), or
+- add a `CONTRIBUTING.md` and `LICENSE` file.
